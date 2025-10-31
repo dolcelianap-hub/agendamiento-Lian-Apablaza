@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Agendamiento Médico - Lian Apablaza</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #f9f8ff;
+      color: #333;
+    }
+
+    header {
+      background-color: #7b5eff;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    h1, h2 {
+      margin: 0.5rem 0;
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    .profesionales {
+      text-align: center;
+    }
+
+    .tarjetas {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .tarjeta {
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 250px;
+      padding: 1rem;
+      transition: 0.3s;
+    }
+
+    .tarjeta:hover {
+      transform: scale(1.05);
+    }
+
+    .tarjeta img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+    }
+
+    .tarjeta h3 {
+      margin: 0.5rem 0;
+      color: #4e3fb4;
+    }
+
+    .tarjeta button {
+      background-color: #7b5eff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .tarjeta button:hover {
+      background-color: #6243d6;
+    }
+
+    .horas {
+      margin-top: 3rem;
+      text-align: center;
+    }
+
+    .lista-horas {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .hora {
+      padding: 0.7rem 1.4rem;
+      border: 2px solid #7b5eff;
+      background: white;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .hora.ocupada {
+      background-color: #d3c9ff;
+      color: #777;
+      cursor: not-allowed;
+      border-color: #b6a9ff;
+    }
+
+    footer {
+      text-align: center;
+      background: #eee;
+      padding: 1rem;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Agenda Médica - Lian Apablaza</h1>
+  </header>
+
+  <main>
+    <section class="profesionales">
+      <h2>Profesionales disponibles</h2>
+      <div class="tarjetas">
+
+        <div class="tarjeta">
+          <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="Lian Apablaza">
+          <h3>Lian Apablaza</h3>
+          <p>Dermatóloga</p>
+          <button onclick="mostrarHoras('Lian Apablaza')">Agendar hora</button>
+        </div>
+
+        <div class="tarjeta">
+          <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="Lian Cáceres">
+          <h3>Lian Cáceres</h3>
+          <p>Cardióloga</p>
+          <button onclick="mostrarHoras('Lian Cáceres')">Agendar hora</button>
+        </div>
+
+        <div class="tarjeta">
+          <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="Apablaza Lian">
+          <h3>Apablaza Lian</h3>
+          <p>Nutrióloga</p>
+          <button onclick="mostrarHoras('Apablaza Lian')">Agendar hora</button>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="horas" id="horas">
+      <h2>Horas disponibles</h2>
+      <div class="lista-horas">
+        <button class="hora">10:00</button>
+        <button class="hora">11:00</button>
+        <button class="hora">12:00</button>
+        <button class="hora">15:00</button>
+        <button class="hora">16:00</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Sistema de Agendamiento Médico - Lian Apablaza</p>
+  </footer>
+
+  <script>
+    function mostrarHoras(nombreMedico) {
+      const seccionHoras = document.getElementById('horas');
+      seccionHoras.scrollIntoView({ behavior: 'smooth' });
+      alert(`Mostrando horas disponibles para ${nombreMedico}`);
+    }
+
+    const botonesHora = document.querySelectorAll('.hora');
+    botonesHora.forEach(boton => {
+      boton.addEventListener('click', () => {
+        if (!boton.classList.contains('ocupada')) {
+          boton.classList.add('ocupada');
+          boton.textContent += ' (Agendada)';
+          alert('Hora agendada correctamente (solo visual)');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
